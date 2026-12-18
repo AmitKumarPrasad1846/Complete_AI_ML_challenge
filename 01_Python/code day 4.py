@@ -36,3 +36,9 @@ print(fruits[-1])
 
 #answer 3
 print(fruits[:3])
+
+#answer 4
+print(fruits[2:])
+
+#answer 5
+print(fruits[::-1])

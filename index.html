@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete AI &amp; ML Challenge — One-Shot Revision Notes</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-elev: #111827;
+      --bg-card: #162033;
+      --bg-code: #0d1526;
+      --border: #24324b;
+      --text: #e5edf8;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --purple: #c084fc;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --radius: 12px;
+      --sidebar-w: 280px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-code: #0f172a;
+      --border: #dbe4f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --green: #059669;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --purple: #7c3aed;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Layout */
+    .layout { display: flex; min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-elev);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 50;
+      transition: transform 0.25s ease;
+    }
+    .sidebar-header {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .progress-box {
+      margin-top: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      height: 7px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.3s ease;
+    }
+    .nav-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 10px 24px;
+    }
+    .nav-group-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 10px 10px 4px;
+      font-weight: 700;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+    }
+    .nav-badge {
+      margin-left: auto;
+      font-size: 0.7rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    html[data-theme="light"] .topbar {
+      background: rgba(244, 247, 251, 0.88);
+    }
+    .menu-btn {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .search-wrap {
+      flex: 1;
+      min-width: 220px;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+    .btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.12));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.9rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      max-width: 780px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .stat-val { font-size: 1.35rem; font-weight: 800; color: var(--accent); }
+    .stat-lbl { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* Module Sections */
+    .module {
+      margin-bottom: 34px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--bg-elev);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .module-header {
+      padding: 18px 22px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      cursor: pointer;
+      user-select: none;
+    }
+    .module-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .module-title {
+      font-size: 1.25rem;
+      font-weight: 750;
+      margin: 0;
+      flex: 1;
+    }
+    .revise-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--bg-elev);
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .revise-check input { accent-color: var(--green); cursor: pointer; }
+    .toggle-chevron { font-size: 0.9rem; color: var(--text-muted); transition: transform 0.2s; }
+    .module.collapsed .module-body { display: none; }
+    .module.collapsed .toggle-chevron { transform: rotate(-90deg); }
+
+    .module-body { padding: 22px; }
+
+    /* Subsections & Cards */
+    .topic-block {
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .topic-block:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .topic-block h3 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .day-pill {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(129, 140, 248, 0.16);
+      color: var(--accent-2);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      font-weight: 700;
+    }
+    .ai-pill {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin: 12px 0;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .card h4 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    .card ul, .topic-block ul {
+      margin: 6px 0;
+      padding-left: 18px;
+    }
+    .card li, .topic-block li { margin-bottom: 4px; font-size: 0.92rem; }
+
+    /* Callouts */
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+      padding: 11px 14px;
+      border-radius: 0 10px 10px 0;
+      margin: 12px 0;
+      font-size: 0.91rem;
+    }
+    .callout.warn {
+      border-left-color: var(--amber);
+      background: rgba(251, 191, 36, 0.09);
+    }
+    .callout.tip {
+      border-left-color: var(--green);
+      background: rgba(52, 211, 153, 0.09);
+    }
+    .callout.formula {
+      border-left-color: var(--purple);
+      background: rgba(192, 132, 252, 0.09);
+    }
+    .callout strong { color: var(--text); }
+
+    /* Code Blocks */
+    .code-wrap {
+      position: relative;
+      margin: 10px 0 14px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-code);
+    }
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+    .copy-btn {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(56, 189, 248, 0.25); }
+    pre {
+      margin: 0;
+      padding: 13px 14px;
+      overflow-x: auto;
+      font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+    code {
+      font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      font-size: 0.86em;
+      background: rgba(148, 163, 184, 0.16);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    pre code { background: none; padding: 0; font-size: inherit; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 12px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: var(--bg-card);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* File links */
+    a.file-link {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--accent);
+    }
+    a.file-link:hover { border-bottom-style: solid; }
+
+    /* Diagrams */
+    .diagram-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .hidden-by-search { display: none !important; }
+    .no-results {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; }
+      .menu-btn { display: inline-block; }
+    }
+
+    @media print {
+      .sidebar, .topbar, .copy-btn, .revise-check { display: none !important; }
+      .main { margin-left: 0; }
+      .module.collapsed .module-body { display: block !important; }
+      body { background: #fff; color: #000; }
+      .module, .card, .hero { box-shadow: none; border-color: #ccc; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">AI &amp; ML One-Shot Notes</div>
+      <div class="brand-sub">Amit Kumar Prasad • Complete Revision</div>
+      <div class="progress-box">
+        <div class="progress-meta">
+          <span>Revision Progress</span>
+          <span id="progressText">0 / 9</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+    <nav class="nav-scroll">
+      <div class="nav-group-label">Overview</div>
+      <a class="nav-link" href="#overview">🗺️ Roadmap &amp; Completed Files <span class="nav-badge">Index</span></a>
+      <div class="nav-group-label">Core Curriculum</div>
+      <a class="nav-link" href="#mod-python">🐍 01. Python &amp; OOPs <span class="nav-badge">19d + NB</span></a>
+      <a class="nav-link" href="#mod-numpy">🔢 02. NumPy <span class="nav-badge">5 NBs</span></a>
+      <a class="nav-link" href="#mod-pandas">🐼 03. Pandas &amp; EDA <span class="nav-badge">3 NBs</span></a>
+      <a class="nav-link" href="#mod-viz">📈 04. Matplotlib <span class="nav-badge">3 NBs</span></a>
+      <a class="nav-link" href="#mod-seaborn">🎨 05. Seaborn &amp; Case Studies <span class="nav-badge">4 NBs</span></a>
+      <a class="nav-link" href="#mod-stats">📊 06. Descriptive Stats <span class="nav-badge">4 NBs</span></a>
+      <a class="nav-link" href="#mod-prob">🎲 07. Probability &amp; Bayes <span class="nav-badge">3 NBs</span></a>
+      <a class="nav-link" href="#mod-infer">📐 08. Inferential Stats <span class="nav-badge">2 NBs</span></a>
+      <div class="nav-group-label">Reference</div>
+      <a class="nav-link" href="#mod-cheatsheet">⚡ Rapid-Fire Formulas &amp; Traps <span class="nav-badge">1-Page</span></a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search any topic, method, formula, or concept (e.g. IQR, Bayes, loc, super, stack)..." />
+      </div>
+      <button class="btn" id="expandAllBtn">Expand All</button>
+      <button class="btn" id="collapseAllBtn">Collapse All</button>
+      <button class="btn" id="themeBtn">☀️ Light Mode</button>
+    </header>
+
+    <div class="container">
+      <!-- HERO -->
+      <section class="hero" id="overview">
+        <h1>Complete AI &amp; Machine Learning Challenge — One-Shot Revision Notes</h1>
+        <p>Every concept, syntax rule, gotcha, formula, and real dataset exercise across all <strong>8 modules</strong> (Python, OOPs, NumPy, Pandas, Matplotlib, Seaborn, Descriptive Statistics, Probability, and Inferential Statistics) synthesized from your repository into one fast-revision handbook.</p>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-val">8 Modules</div><div class="stat-lbl">Python → Inferential Stats</div></div>
+          <div class="stat-card"><div class="stat-val">19 Days + 26 NBs</div><div class="stat-lbl">All scripts &amp; notebooks indexed</div></div>
+          <div class="stat-card"><div class="stat-val">4 Datasets</div><div class="stat-lbl">Insurance, Titanic, Cars, US Honey</div></div>
+          <div class="stat-card"><div class="stat-val">15 Completed</div><div class="stat-lbl">Missing/stub files coded &amp; verified</div></div>
+        </div>
+      </section>
+
+      <!-- AI COMPLETED AUDIT -->
+      <section class="module" data-mod="audit">
+        <div class="module-header">
+          <span class="module-num">AUDIT</span>
+          <h2 class="module-title">Files Completed / Fixed From Your Side + Complete Repo Map</h2>
+          <label class="revise-check" onclick="event.stopPropagation()">
+            <input type="checkbox" class="mod-checkbox" data-id="audit" /> Revised
+          </label>
+          <span class="toggle-chevron">▼</span>
+        </div>
+        <div class="module-body">
+          <div class="callout tip">
+            <strong>What was missing or incomplete in the repo (coded &amp; executed for you):</strong>
+            <ul>
+              <li><a class="file-link" href="01_Python/code%20day%204.py">01_Python/code day 4.py</a> — Added missing answers 4 &amp; 5 (<code>fruits[2:]</code> and <code>fruits[::-1]</code>).</li>
+              <li><a class="file-link" href="01_Python/code%20day%2011.py">01_Python/code day 11.py</a> — Implemented the 3 programming tasks (<code>break</code> at 10, <code>continue</code> at 7, <code>while</code> string validation loop).</li>
+              <li><a class="file-link" href="01_Python/code%20day%2012.py">01_Python/code day 12.py</a> — Fixed incomplete <code>if (i%2!=0):</code> loop with <code>continue</code> + implemented <code>add_without_params()</code> &amp; <code>add_with_params(a, b)</code>.</li>
+              <li><a class="file-link" href="01_Python/code%20day%2013.py">01_Python/code%20day%2013.py</a> — Completed the Armstrong number check (fixing <code>count()</code> to <code>len(str(arm_no))</code> + digit power loop).</li>
+              <li><a class="file-link" href="01_Python/code%20day%2019.py">01_Python/code day 19.py</a> — Fixed <code>self.data()</code> bug + coded all 5 unanswered OOP problems (Multiple inheritance <code>Guide</code>, Abstract <code>Ride</code>/<code>Bus</code>/<code>Car</code>, Private <code>StudentGrade</code>, Hierarchical <code>VehicleBase</code>, Private <code>Bank</code>).</li>
+              <li><a class="file-link" href="02_Numpy/numpy_day_2.ipynb">02_Numpy/numpy_day_2.ipynb</a> — Was a 1-line stub; built full Day 2 notebook (1D/2D indexing, slicing, boolean masking, <code>astype</code>, <code>linspace</code>, vectorized math, <code>copy</code> vs <code>view</code>).</li>
+              <li><a class="file-link" href="02_Numpy/numpy_day_3.ipynb">02_Numpy/numpy_day_3.ipynb</a> — Filled empty special-arrays cell &amp; solved the 3D slicing challenge (<code>np.arange(48).reshape(3,4,4)[1:, 0:2, 2:4]</code>).</li>
+              <li><a class="file-link" href="02_Numpy/numpy_day_4.ipynb">02_Numpy/numpy_day_4.ipynb</a> — Filled all 9 <code># practice code here</code> cells + fixed <code>print(y)</code>→<code>print(a)</code> and <code>np.random.choice(b)</code> 1D bug.</li>
+              <li><a class="file-link" href="03_Panda/panda_day_2.ipynb">03_Panda/panda_day_2.ipynb</a> — Filled empty code cell with runnable examples for column selection, <code>.loc</code>, <code>.iloc</code>, <code>.at</code>, <code>.iat</code>, and boolean indexing.</li>
+              <li><a class="file-link" href="03_Panda/panda_handson_day_2.ipynb">03_Panda/panda_handson_day_2.ipynb</a> — Completed missing-value imputation for all remaining null columns (skew-aware Mean/Median/Mode).</li>
+              <li><a class="file-link" href="05_seaborn/seaborn_day_2.ipynb">05_seaborn/seaborn_day_2.ipynb</a> — Was <strong>0 bytes</strong>; built full EDA &amp; Seaborn visualization notebook on <a class="file-link" href="05_seaborn/cars%20(1).csv">cars (1).csv</a>.</li>
+              <li><a class="file-link" href="05_seaborn/seaborn_day_4_honey_case_study.ipynb">05_seaborn/seaborn_day_4_honey_case_study.ipynb</a> — Fixed 2020 filter for highest stock + completed average honey price trend lineplot &amp; justification.</li>
+              <li><a class="file-link" href="06_statistics/statistics_day_1.ipynb">06_statistics/statistics_day_1.ipynb</a> &amp; <a class="file-link" href="06_statistics/statistics_day_3.ipynb">statistics_day_3.ipynb</a> — Filled central tendency/dispersion practice cell &amp; fixed <code>IQR = q3 - q1</code> typo (was <code>q3 = q1</code>).</li>
+              <li><a class="file-link" href="07_probability/probability_day_1.ipynb">07_probability/probability_day_1.ipynb</a> &amp; <a class="file-link" href="07_probability/probability_handson.ipynb">probability_handson.ipynb</a> — Coded 30-day weather Pandas marginal probability, Class A vs B consistency (std), and Bayes' theorem spam detection.</li>
+              <li><a class="file-link" href="08_Inferential_statistics/inferential_statistics_day_2.ipynb">08_Inferential_statistics/inferential_statistics_day_2.ipynb</a> — Was 1 comment line; built full CLT simulation, 95% CI, One/Two-sample t-tests &amp; Chi-square notebook.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 01: PYTHON & OOPS -->
+      <section class="module" data-mod="python" id="mod-python">
+        <div class="module-header">
+          <span class="module-num">01</span>
+          <h2 class="module-title">Python Foundations, Data Structures &amp; OOPs</h2>
+          <label class="revise-check" onclick="event.stopPropagation()">
+            <input type="checkbox" class="mod-checkbox" data-id="python" /> Revised
+          </label>
+          <span class="toggle-chevron">▼</span>
+        </div>
+        <div class="module-body">
+
+          <div class="topic-block">
+            <h3>1.1 Core Syntax, Variables, I/O &amp; Type Casting <span class="day-pill">Days 1–2</span></h3>
+            <div class="grid-2">
+              <div class="card">
+                <h4>Python Essentials</h4>
+                <ul>
+                  <li>Created by <strong>Guido van Rossum (1991)</strong>, named after <em>Monty Python's Flying Circus</em>.</li>
+                  <li><strong>Interpreted</strong> (line-by-line), <strong>Case-sensitive</strong>, <strong>Dynamically typed</strong>, Open-source, Cross-platform.</li>
+                  <li><strong>Variable Naming Rules:</strong> Alphanumeric + <code>_</code> only; cannot start with a digit; cannot be a keyword (<code>if</code>, <code>for</code>, etc.); no spaces.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h4>Primitive Data Types &amp; Casting</h4>
+                <ul>
+                  <li><strong>Numeric:</strong> <code>int</code> (whole), <code>float</code> (decimal), <code>complex</code> (<code>3 + 4j</code>).</li>
+                  <li><strong>Text:</strong> <code>str</code> (single/double/triple quotes).</li>
+                  <li><strong>Boolean:</strong> <code>bool</code> (<code>True</code> / <code>False</code>).</li>
+                  <li>Check type: <code>type(x)</code>. Cast: <code>int()</code>, <code>float()</code>, <code>str()</code>, <code>list()</code>, <code>tuple()</code>, <code>set()</code>.</li>
+                  <li><strong>Input:</strong> <code>input()</code> always returns <code>str</code>; wrap with <code>int(input())</code> or <code>float(input())</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="topic-block">
+            <h3>1.2 Operators <span class="day-pill">Day 3</span></h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Category</th><th>Operators</th><th>Key Notes / Examples</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Arithmetic</strong></td><td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>//</code>, <code>%</code>, <code>**</code></td><td><code>23 / 3 = 7.666...</code>, <code>23 // 3 = 7</code> (floor quotient), <code>17 % 2 = 1</code> (remainder), <code>2 ** 3 = 8</code> (power).</td></tr>
+                  <tr><td><strong>Comparison</strong></td><td><code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code></td><td>Always returns a boolean (<code>True</code> or <code>False</code>).</td></tr>
+                  <tr><td><strong>Logical</strong></td><td><code>and</code>, <code>or</code>, <code>not</code></td><td><code>and</code> = both True; <code>or</code> = at least one True; <code>not</code> = flips boolean.</td></tr>
+                  <tr><td><strong>Assignment</strong></td><td><code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>//=</code>, <code>**=</code></td><td><code>a -= 5</code> means <code>a = a - 5</code>.</td></tr>
+                  <tr><td><strong>Membership</strong></td><td><code>in</code>, <code>not in</code></td><td>Checks if an element exists inside a sequence/collection.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="topic-block">
+            <h3>1.3 Data Structures: Sequential vs Non-Sequential <span class="day-pill">Days 4–9, 13</span></h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Type</th><th>Syntax</th><th>Ordered?</th><th>Mutable?</th><th>Duplicates?</th><th>Key Methods &amp; Gotchas</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>List</strong></td><td><code>[1, 'a', 2]</code></td><td>Yes</td><td>Yes</td><td>Yes</td><td><code>append(x)</code>, <code>extend([...])</code>, <code>insert(pos, x)</code>, <code>remove(x)</code> (1st match), <code>pop()</code>, <code>clear()</code>, <code>index(x, start)</code>.</td></tr>
+                  <tr><td><strong>Tuple</strong></td><td><code>(1, 'a', 2)</code></td><td>Yes</td><td><strong>No</strong></td><td>Yes</td><td>Faster than list. <code>index()</code>, <code>count()</code>. To modify: cast <code>list(t)</code> → edit → <code>tuple(l)</code>.</td></tr>
+                  <tr><td><strong>String</strong></td><td><code>"hello"</code></td><td>Yes</td><td><strong>No</strong></td><td>Yes</td><td><code>len()</code>, <code>strip()</code>/<code>lstrip()</code>/<code>rstrip()</code>, <code>lower()</code>, <code>upper()</code>, <code>capitalize()</code>, <code>+</code>, <code>* n</code>, <code>[::-1]</code>, <code>.format()</code>.</td></tr>
+                  <tr><td><strong>Range</strong></td><td><code>range(1, 10, 2)</code></td><td>Yes</td><td><strong>No</strong></td><td>N/A</td><td>Lazy immutable integer sequence (<code>stop</code> is exclusive).</td></tr>
+                  <tr><td><strong>Set</strong></td><td><code>{1, 2, 3}</code></td><td><strong>No</strong></td><td>Add/Rem</td><td><strong>No</strong></td><td><code>add()</code>, <code>update([...])</code>, <code>remove()</code> (errors if missing) vs <code>discard()</code> (safe), <code>pop()</code> (random), <code>union()</code>, <code>intersection()</code>, <code>difference()</code>.</td></tr>
+                  <tr><td><strong>Dict</strong></td><td><code>{'k': 'v'}</code></td><td>Insertion</td><td>Values Yes</td><td>Keys No</td><td>Keys must be unique &amp; immutable. <code>.keys()</code>, <code>.values()</code>, <code>.items()</code>, <code>.get(k)</code>, <code>.update({})</code>, <code>.pop(k)</code>, <code>.popitem()</code> (last pair), <code>del d[k]</code>.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout warn">
+              <strong>Classic Gotcha (Day 7):</strong> What does <code>print({1, True, False, 0})</code> output? It outputs <code>{0, 1}</code> (or <code>{1, False}</code> depending on order) because in Python <code>True == 1</code> and <code>False == 0</code>! Also <code>{}</code> creates an empty <code>dict</code>; use <code>set()</code> for an empty set.
+            </div>
+            <div class="code-wrap">
+              <div class="code-head"><span>Python — Slicing, Indexing &amp; Reverse</span><button class="copy-btn">Copy</button></div>
+              <pre><code># var[start : stop : step]  (stop index is ALWAYS exclusive!)
+l1 = [10, 20, 30, 40, 50, 60, 70]
+print(l1[1:5])     # [20, 30, 40, 50]
+print(l1[-4:-1])   # [40, 50, 60]
+print(l1[::-1])    # [70, 60, 50, 40, 30, 20, 10] (Reverse list or string)</code></pre>
+            </div>
+          </div>
+
+          <div class="topic-block">
+            <h3>1.4 Control Flow, Loops, Functions &amp; Classic Drills <span class="day-pill">Days 10–13 + Test</span> <span class="ai-pill">Completed Days 11–13</span></h3>
+            <ul>
+              <li><strong>Conditionals:</strong> <code>if condition: ... elif condition: ... else: ...</code></li>
+              <li><strong>Loops:</strong> <code>for i in iterable:</code> (known iterations) vs <code>while condition:</code> (until condition becomes False; must update loop variable).</li>
+              <li><strong>Loop Controls:</strong> <code>pass</code> (empty placeholder to avoid syntax error), <code>break</code> (immediately exits loop), <code>continue</code> (skips current iteration).</li>
+              <li><strong>Functions:</strong> <code>def func_name(params): return value</code> — <code>return</code> sends data back to caller; <code>print()</code> only displays it.</li>
+            </ul>
+            <div class="code-wrap">
+              <div class="code-head"><span>Python — Prime, Palindrome &amp; Armstrong Checks (Day 13 &amp; Test)</span><button class="copy-btn">Copy</button></div>
+              <pre><code># 1. Palindrome Check
+word = "madam"
+is_pal = (word == word[::-1])
+
+# 2. Prime Number Check (O(sqrt(n)) using for-else)
+num = 29
+if num &lt;= 1:
+    print("Not prime")
+else:
+    for i in range(2, int(num ** 0.5) + 1):
+        if num % i == 0:
+            print("Not prime")
+            break
+    else:
+        print("Prime!")
+
+# 3. Armstrong Number (e.g., 153 = 1^3 + 5^3 + 3^3)
+n = 153
+power = len(str(n))
+arm_sum = sum(int(d) ** power for d in str(n))
+print("Armstrong?" , arm_sum == n)</code></pre>
+            </div>
+          </div>
+
+          <div class="topic-block">
+            <h3>1.5 Object-Oriented Programming (OOPs) &amp; 4 Pillars <span class="day-pill">Days 14–19 + OOPs.ipynb</span> <span class="ai-pill">Completed Day 19</span></h3>
+            <p><strong>Class</strong> = Blueprint/template; <strong>Object</strong> = Real-world instance of a class; <code>self</code> = Reference holding the memory address of the current object; <code>__init__</code> = Constructor that runs automatically on object creation.</p>
+            <div class="grid-2">
+              <div class="card">
+                <h4>1. Inheritance (5 Types) + <code>super()</code></h4>
+                <ul>
+                  <li><strong>Single:</strong> <code>Child(Parent)</code></li>
+                  <li><strong>Multilevel:</strong> <code>GrandParent → Parent → Child</code></li>
+                  <li><strong>Multiple:</strong> <code>Child(Parent1, Parent2)</code> (e.g. <code>Guide(Teacher, Mentor)</code>)</li>
+                  <li><strong>Hierarchical:</strong> Multiple children from 1 parent (<code>Car, Bike, Bus ← Vehicle</code>)</li>
+                  <li><strong>Hybrid:</strong> Combination of 2+ types</li>
+                  <li><code>super().method()</code> invokes the parent class method inside a child class.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h4>2. Encapsulation (Access Modifiers)</h4>
+                <ul>
+                  <li><strong>Public:</strong> <code>self.name</code> — accessible everywhere.</li>
+                  <li><strong>Protected:</strong> <code>self._name</code> — convention: class &amp; subclasses.</li>
+                  <li><strong>Private:</strong> <code>self.__balance</code> — restricted inside class (raises <code>AttributeError</code> outside).</li>
+                  <li>Use <strong>Getters &amp; Setters</strong> for validation (e.g., marks <code>0..100</code>, Bank deposit/withdraw).</li>
+                  <li><em>Python Name Mangling:</em> Internally stored as <code>obj._ClassName__var</code>.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h4>3. Polymorphism (Many Forms)</h4>
+                <ul>
+                  <li><strong>Method Overloading:</strong> Same name, different parameters. <em>Not natively supported in Python</em> (redefining overwrites/overrides the earlier method; simulate via default args <code>def add(self, a=0, b=0, c=0)</code>).</li>
+                  <li><strong>Method Overriding (Runtime):</strong> Child class redefines a parent method with the same name &amp; parameters.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h4>4. Abstraction (<code>abc</code> module)</h4>
+                <ul>
+                  <li>Hides design/implementation details, exposing only essential interface.</li>
+                  <li><code>from abc import ABC, abstractmethod</code></li>
+                  <li>An <strong>Abstract Class</strong> (inheriting <code>ABC</code> with ≥1 <code>@abstractmethod</code>) <strong>cannot be instantiated</strong> directly; every child must implement the abstract methods.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="code-wrap">
+              <div class="code-head"><span>Python — All 4 OOP Pillars Combined</span><button class="copy-btn">Copy</button></div>
+              <pre><code>from abc import ABC, abstractmethod
+
+class Ride(ABC):                        # Abstraction
+    @abstractmethod
+    def calculate_fare(self, km):
+        pass
+
+class Car(Ride):                        # Inheritance + Polymorphism (Overriding)
+    def __init__(self, driver):
+        self.__driver = driver          # Encapsulation (Private)
+
+    def get_driver(self):               # Getter
+        return self.__driver
+
+    def calculate_fare(self, km):
+        return km * 20
+
+r = Car("Amit")
+print(r.get_driver(), "-> Rs.", r.calculate_fare(12))  # Amit -> Rs. 240</code></pre>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- MODULE 02: NUMPY -->
+      <section class="module" data-mod="numpy" id="mod-numpy">
+        <div class="module-header">
+          <span class="module-num">02</span>
+          <h2 class="module-title">Numerical Computing with NumPy</h2>
+          <label class="revise-check" onclick="event.stopPropagation()">
+            <input type="checkbox" class="mod-checkbox" data-id="numpy" /> Revised
+          </label>
+          <span class="toggle-chevron">▼</span>
+        </div>
+        <div class="module-body">
+
+          <div class="topic-block">
+            <h3>2.1 Core `ndarray`, Attributes &amp; Special Arrays <span class="day-pill">Days 1–3 + Hands-on</span> <span class="ai-pill">Completed Day 2 &amp; 3</span></h3>
+            <ul>
+              <li>Created by <strong>Travis Oliphant (2006)</strong>. Stores <strong>homogeneous</strong> data in contiguous memory → fast vectorized operations.</li>
+              <li><strong>Attributes:</strong> <code>.dtype</code> (element type — mixing str coerces all to <code>&lt;U32</code>), <code>.ndim</code> (number of axes), <code>.shape</code> (tuple like <code>(2, 3, 4)</code>), <code>.size</code> (total elements).</li>
+              <li><strong>Gotcha:</strong> <code>ndim</code> is an <em>attribute</em> showing dimensions; <code>ndmin=2</code> is a <em>creation parameter</em> forcing minimum dimensions in <code>np.array([...], ndmin=2)</code>.</li>
+            </ul>
+            <div class="code-wrap">
+              <div class="code-head"><span>NumPy — Creation, Special Matrices &amp; Sequences</span><button class="copy-btn">Copy</button></div>
+              <pre><code>import numpy as np
+
+np.zeros((3, 4))             # 3x4 zeros
+np.ones((2, 3))              # 2x3 ones
+np.full((2, 2), 7)           # 2x2 filled with 7
+np.eye(3)                    # 3x3 identity matrix (float)
+np.identity(5, dtype=int)    # 5x5 identity matrix (int)
+np.arange(0, 20, 5)          # [0, 5, 10, 15] (stop EXCLUSIVE)
+np.linspace(0, 10, 5)        # [0., 2.5, 5., 7.5, 10.] (stop INCLUSIVE)
+np.arange(24).reshape(2,3,4) # Rule: product of new shape MUST equal .size!</code></pre>
+            </div>
+          </div>
+
+          <div class="topic-block">
+            <h3>2.2 2D/3D Indexing, Slicing, Masking, Copy vs View <span class="day-pill">Days 2–3</span></h3>
+            <div class="diagram-box">
+              <svg width="580" height="115" viewBox="0 0 580 115" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="15" width="165" height="85" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="92" y="38" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">3D Shape: (2, 2, 3)</text>
+                <text x="92" y="58" fill="#e2e8f0" font-size="11" text-anchor="middle">arr[block, row, col]</text>
+                <text x="92" y="78" fill="#94a3b8" font-size="11" text-anchor="middle">Axis 0: Blocks | 1: Rows | 2: Cols</text>
+
+                <rect x="200" y="15" width="175" height="85" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+                <text x="287" y="38" fill="#34d399" font-size="12" font-weight="bold" text-anchor="middle">2D Axis=0 (Vertical ↓)</text>
+                <text x="287" y="58" fill="#e2e8f0" font-size="11" text-anchor="middle">Collapses rows → 1 per col</text>
+                <text x="287" y="78" fill="#94a3b8" font-size="11" text-anchor="middle">vstack / vsplit operate on axis=0</text>
+
+                <rect x="395" y="15" width="175" height="85" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+                <text x="482" y="38" fill="#fbbf24" font-size="12" font-weight="bold" text-anchor="middle">2D Axis=1 (Horizontal →)</text>
+                <text x="482" y="58" fill="#e2e8f0" font-size="11" text-anchor="middle">Collapses cols → 1 per row</text>
+                <text x="482" y="78" fill="#94a3b8" font-size="11" text-anchor="middle">hstack / hsplit operate on axis=1</text>
+              </svg>
+            </div>
+            <div class="code-wrap">
+              <div class="code-head"><span>NumPy — 3D Slicing, Fancy Indexing, Boolean Masking &amp; Copy/View</span><button class="copy-btn">Copy</button></div>
+              <pre><code>arr3d = np.arange(48).reshape(3, 4, 4)
+print(arr3d[1:, 0:2, 2:4])   # Blocks 1-2, rows 0-1, cols 2-3 -> [[[18,19],[22,23]], [[34,35],[38,39]]]
+
+scores = np.array([45, 78, 92, 33, 88])
+print(scores[(scores &gt;= 50) &amp; (scores &lt;= 90)])  # [78, 88]
+
+v = scores.view()   # Shares memory (mutating v mutates scores!)
+c = scores.copy()   # Independent copy in memory</code></pre>
+            </div>
+          </div>
+
+          <div class="topic-block">
+            <h3>2.3 Joining, Splitting, Aggregations &amp; Random <span class="day-pill">Day 4</span> <span class="ai-pill">Completed Practice</span></h3>
+            <div class="grid-2">
+              <div class="card">
+                <h4>Joining &amp; Splitting</h4>
+                <ul>
+                  <li><code>np.concatenate((a, b), axis=0)</code> — joins along <strong>existing</strong> axis.</li>
+                  <li><code>np.stack((a, b), axis=0)</code> — joins along a <strong>NEW</strong> axis (increases <code>ndim</code> by 1).</li>
+                  <li><code>np.vstack((a, b))</code> (row-wise) &amp; <code>np.hstack((a, b))</code> (col-wise).</li>
+                  <li><code>np.split(a, 3)</code> (equal parts) or <code>np.split(a, [2, 4])</code> (at index cuts).</li>
+                  <li><code>np.hsplit(arr, 2)</code> (cols, axis=1) &amp; <code>np.vsplit(arr, 2)</code> (rows, axis=0).</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h4>Stats &amp; Random (`np.random`)</h4>
+                <ul>
+                  <li>Stats: <code>np.sum</code>, <code>np.mean</code>, <code>np.median</code>, <code>np.min</code>, <code>np.max</code>, <code>np.var</code>, <code>np.std</code>, <code>np.dot(a, b)</code>.</li>
+                  <li><code>np.random.rand(2, 3)</code> — uniform floats in <code>[0, 1)</code>.</li>
+                  <li><code>np.random.randn(2, 3)</code> — standard normal (&mu; = 0, &sigma; = 1).</li>
+                  <li><code>np.random.randint(low, high, size)</code> — ints in <code>[low, high)</code>.</li>
+                  <li><code>np.random.uniform(low, high, size)</code> — floats in <code>[low, high)</code>.</li>
+                  <li><code>np.random.choice(1d_arr, size=4, replace=False)</code> — requires 1D array!</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- MODULE 03: PANDAS -->
+      <section class="module" data-mod="pandas" id="mod-pandas">
+        <div class="module-header">
+          <span class="module-num">03</span>
+          <h2 class="module-title">Data Wrangling &amp; EDA with Pandas</h2>
+          <label class="revise-check" onclick="event.stopPropagation()">
+            <input type="checkbox" class="mod-checkbox" data-id="pandas" /> Revised
+          </label>
+          <span class="toggle-chevron">▼</span>
+        </div>
+        <div class="module-body">
+
+          <div class="topic-block">
+            <h3>3.1 Series, DataFrames &amp; Inspection <span class="day-pill">Day 1</span></h3>
+            <ul>
+              <li>Created by <strong>Wes McKinney (2008)</strong> — <em>Panel Data System</em>.</li>
+              <li><strong>Series = Data + Index</strong> (1D labeled). Dict → Series maps keys to index, values to data.</li>
+              <li><strong>DataFrame = Multiple Series aligned by a common Index</strong> (2D table). Create from dict of lists or list of lists + <code>columns=[...]</code>.</li>
+              <li><strong>Inspection:</strong> <code>df.shape</code>, <code>df.size</code>, <code>df.columns</code>, <code>df.dtypes</code>, <code>df.head(n)</code>, <code>df.tail(n)</code>, <code>df.sample(n)</code>, <code>df.info()</code> (non-null counts &amp; types), <code>df.describe()</code> (numerical columns only, ignores <code>NaN</code>).</li>
+            </ul>
+          </div>
+
+          <div class="topic-block">
+            <h3>3.2 Indexing &amp; Selection: <code>.loc</code> vs <code>.iloc</code> <span class="day-pill">Day 2</span> <span class="ai-pill">Completed Examples</span></h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Method</th><th>Basis</th><th>Slice Endpoint</th><th>Examples</th></tr></thead>
+                <tbody>
+                  <tr><td><code>df['col']</code> / <code>df[['c1','c2']]</code></td><td>Column name</td><td>N/A</td><td>Single column → Series; list of columns → DataFrame.</td></tr>
+                  <tr><td><code>df.loc[rows, cols]</code></td><td><strong>Explicit Labels</strong></td><td><strong>Inclusive</strong></td><td><code>df.loc['Row1':'Row3', ['Name','City']]</code></td></tr>
+                  <tr><td><code>df.iloc[r_idx, c_idx]</code></td><td><strong>Integer Positions</strong></td><td><strong>Exclusive</strong></td><td><code>df.iloc[0:3, 1:3]</code></td></tr>
+                  <tr><td><code>df.at[]</code> / <code>df.iat[]</code></td><td>Fast single scalar</td><td>N/A</td><td><code>df.at['Row2','City']</code> / <code>df.iat[1, 2]</code></td></tr>
+                  <tr><td>Boolean Masking</td><td>Conditions</td><td>N/A</td><td><code>df[(df['Age'] &gt; 25) &amp; (df['Salary'] &gt; 50000)]</code> (use <code>&amp;</code>, <code>|</code> with parens!)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="topic-block">
+            <h3>3.3 8-Step EDA &amp; Data Cleaning Pipeline <span class="day-pill">Hands-on Day 2 + Titanic Test</span> <span class="ai-pill">Completed Imputation</span></h3>
+            <p>Applied on <a class="file-link" href="new_insurance_data.csv">new_insurance_data.csv</a> (1,338 rows × 13 cols) and <a class="file-link" href="Titanic-Dataset.csv">Titanic-Dataset.csv</a>:</p>
+            <div class="callout formula">
+              <strong>Imputation Golden Rules (Missing Values):</strong>
+              <ul>
+                <li><strong>Mean:</strong> Numerical data that is <em>normally distributed / symmetric</em> (no extreme outliers).</li>
+                <li><strong>Median:</strong> Numerical data that is <em>skewed or contains outliers</em> (median resists distortion).</li>
+                <li><strong>Mode:</strong> <em>Categorical / text</em> columns (replaces with most frequent category: <code>df[col].mode()[0]</code>).</li>
+              </ul>
+            </div>
+            <div class="code-wrap">
+              <div class="code-head"><span>Pandas — Complete EDA &amp; Cleaning Cheat Snippet</span><button class="copy-btn">Copy</button></div>
+              <pre><code>df = pd.read_csv('new_insurance_data.csv')
+
+# Missing values &amp; Duplicates
+print(df.isnull().sum())          # per-column nulls
+print(df.isnull().sum().sum())    # total nulls
+print(df.duplicated().sum())      # duplicate count
+df.drop_duplicates(inplace=True)
+
+# Feature Engineering, Replace, Rename, Counts
+df['bmi_category'] = df['bmi'].apply(lambda x: 'high' if x &gt;= 30 else 'normal')
+df['smoker'] = df['smoker'].replace('yes', 'YES')
+df['smoker'].value_counts()
+df.rename(columns={'charges': 'insurance_charges'}, inplace=True)
+
+# Impute missing numeric column
+df['age'] = df['age'].fillna(df['age'].mean())</code></pre>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- MODULE 04: MATPLOTLIB -->
+      <section class="module" data-mod="viz" id="mod-viz">
+        <div class="module-header">
+          <span class="module-num">04</span>
+          <h2 class="module-title">Data Visualization with Matplotlib</h2>
+          <label class="revise-check" onclick="event.stopPropagation()">
+            <input type="checkbox" class="mod-checkbox" data-id="viz" /> Revised
+          </label>
+          <span class="toggle-chevron">▼</span>
+        </div>
+        <div class="module-body">
+
+          <div class="topic-block">
+            <h3>4.1 Plot Selection Guide &amp; Essential Parameters <span class="day-pill">Days 1–3</span></h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Plot Type</th><th>Function</th><th>When to Use</th><th>Key Parameters</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Line Plot</strong></td><td><code>plt.plot(x, y)</code></td><td>Trends over continuous/time data</td><td><code>color</code>, <code>marker</code> (<code>'o','s','*'</code>), <code>markerfacecolor</code>, <code>markeredgecolor</code>, <code>linestyle</code> (<code>'-','--','-.',':'</code>), <code>label</code></td></tr>
+                  <tr><td><strong>Bar Plot</strong></td><td><code>plt.bar()</code> / <code>plt.barh()</code></td><td>Compare values across categories</td><td><code>width</code> (vertical) vs <code>height</code> (horizontal <code>barh</code>), <code>edgecolor</code>, list of <code>color=[...]</code></td></tr>
+                  <tr><td><strong>Pie Chart</strong></td><td><code>plt.pie(vals)</code></td><td>Percentage parts-of-a-whole</td><td><code>labels</code>, <code>colors</code>, <code>autopct='%0.2f%%'</code>, <code>explode=[...]</code>, <code>shadow=True</code>, <code>wedgeprops={'edgecolor':'black'}</code></td></tr>
+                  <tr><td><strong>Scatter Plot</strong></td><td><code>plt.scatter(x, y)</code></td><td>Relationship between 2 numeric vars</td><td><code>s=150</code> (marker size), <code>marker</code>, threshold lines <code>plt.axhline(y=50)</code> &amp; <code>plt.axvline(x=5)</code></td></tr>
+                  <tr><td><strong>Box Plot</strong></td><td><code>plt.boxplot(data)</code></td><td>5-number summary &amp; outliers</td><td><code>patch_artist=True</code> (fills box). Shows Min, Q1, Median, Q3, Max, Outliers</td></tr>
+                  <tr><td><strong>Histogram</strong></td><td><code>plt.hist(data)</code></td><td>Distribution / frequency in bins</td><td><code>bins=8</code>, <code>edgecolor='black'</code>, <code>range=(10, 60)</code></td></tr>
+                  <tr><td><strong>Violin Plot</strong></td><td><code>plt.violinplot(data)</code></td><td>Box plot + KDE density shape</td><td><code>showmeans=True</code>, <code>widths=0.8</code> (thick = high density, thin = low density)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="code-wrap">
+              <div class="code-head"><span>Matplotlib — Multi-Plot Dashboard with <code>plt.subplot(rows, cols, pos)</code></span><button class="copy-btn">Copy</button></div>
+              <pre><code>import matplotlib.pyplot as plt
+
+plt.subplot(2, 2, 1)  # 2x2 grid, position 1
+plt.plot(days, sales, color='red', marker='*', label='Sales')
+plt.title('Trend'); plt.legend(); plt.grid()
+
+plt.subplot(2, 2, 2); plt.pie(values, labels=categories, autopct='%1.1f%%')
+plt.subplot(2, 2, 3); plt.scatter(rollno, marks); plt.axhline(y=50, color='blue')
+plt.subplot(2, 2, 4); plt.boxplot(data, patch_artist=True)
+plt.show()</code></pre>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- MODULE 05: SEABORN -->
+      <section class="module" data-mod="seaborn" id="mod-seaborn">
+        <div class="module-header">
+          <span class="module-num">05</span>
+          <h2 class="module-title">Seaborn Statistical Graphics &amp; Case Studies</h2>
+          <label class="revise-check" onclick="event.stopPropagation()">
+            <input type="checkbox" class="mod-checkbox" data-id="seaborn" /> Revised
+          </label>
+          <span class="toggle-chevron">▼</span>
+        </div>
+        <div class="module-body">
+
+          <div class="topic-block">
+            <h3>5.1 Seaborn Plots &amp; Features <span class="day-pill">Days 1–2</span> <span class="ai-pill">Built Day 2 (cars)</span></h3>
+            <p>Built on top of Matplotlib for cleaner syntax, built-in DataFrame integration (<code>data=df</code>), and automatic category grouping via <code>hue='col'</code>.</p>
+            <ul>
+              <li><code>sns.lineplot(x, y, data=df, hue='gender')</code> | <code>sns.barplot(...)</code> | <code>sns.scatterplot(..., size='weightlbs')</code></li>
+              <li><code>sns.histplot(df['sales'], kde=True)</code> — adds smooth <strong>KDE (Kernel Density Estimation)</strong> curve.</li>
+              <li><code>sns.countplot(x='gender', data=df)</code> — counts occurrences of each category (Note: Seaborn ≥0.14 warns if <code>palette</code> is passed without <code>hue</code>).</li>
+              <li><code>sns.regplot(x, y, data=df)</code> — scatter + linear regression trendline.</li>
+              <li><code>sns.heatmap(df.corr(), annot=True, cmap='coolwarm')</code> — color-coded correlation matrix (&minus;1 to +1).</li>
+              <li><code>sns.pairplot(df, hue='brand')</code> — scatterplots for all numeric pairs + histograms/KDE on diagonal.</li>
+              <li><strong>Area Plot:</strong> <code>plt.fill_between(x, y, color='red', alpha=0.3)</code> (<code>alpha</code> controls transparency).</li>
+            </ul>
+          </div>
+
+          <div class="topic-block">
+            <h3>5.2 Case Studies: Cars &amp; US Honey Production <span class="day-pill">Days 2, 3 &amp; 4</span> <span class="ai-pill">Completed Day 2 &amp; 4</span></h3>
+            <div class="grid-2">
+              <div class="card">
+                <h4>Case Study A: <a class="file-link" href="05_seaborn/cars%20(1).csv">cars (1).csv</a> (Day 2)</h4>
+                <ul>
+                  <li>Explored <code>mpg</code>, <code>cylinders</code>, <code>hp</code>, <code>weightlbs</code>, <code>time-to-60</code> across <code>US</code>, <code>Europe</code>, <code>Japan</code>.</li>
+                  <li>Cleaned trailing spaces/dots in <code>brand</code> and coerced whitespace strings in <code>cubicinches</code> &amp; <code>weightlbs</code> via <code>pd.to_numeric(..., errors='coerce')</code>.</li>
+                  <li>Visualized strong negative correlation between <code>weightlbs</code>/<code>hp</code> and <code>mpg</code> via <code>regplot</code> and <code>heatmap</code>.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h4>Case Study B: <a class="file-link" href="05_seaborn/US_honey_dataset.csv">US_honey_dataset.csv</a> (Days 3–4)</h4>
+                <ul>
+                  <li><strong>Dataset:</strong> 1,115 rows × 9 cols, 0 nulls, 0 duplicates.</li>
+                  <li><strong>Top Total Production:</strong> North Dakota (513.7M), California (423.8M), South Dakota (355.7M).</li>
+                  <li><strong>Highest Mean Yield/Colony:</strong> Hawaii (103.78).</li>
+                  <li><strong>Highest Value Year:</strong> 2014 (384.48M).</li>
+                  <li><strong>2020 Highest Stocks &amp; Price Trend:</strong> Filtered <code>df[df['year']==2020]</code> + plotted <code>average_price</code> over years with <code>sns.lineplot</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- MODULE 06: DESCRIPTIVE STATISTICS -->
+      <section class="module" data-mod="stats" id="mod-stats">
+        <div class="module-header">
+          <span class="module-num">06</span>
+          <h2 class="module-title">Descriptive Statistics, Outliers &amp; Distributions</h2>
+          <label class="revise-check" onclick="event.stopPropagation()">
+            <input type="checkbox" class="mod-checkbox" data-id="stats" /> Revised
+          </label>
+          <span class="toggle-chevron">▼</span>
+        </div>
+        <div class="module-body">
+
+          <div class="topic-block">
+            <h3>6.1 Central Tendency &amp; Dispersion <span class="day-pill">Days 1–2</span> <span class="ai-pill">Completed Day 1</span></h3>
+            <ul>
+              <li><strong>Population</strong> (entire group) vs <strong>Sample</strong> (subset used because population is expensive/slow/impossible).</li>
+              <li><strong>Central Tendency:</strong> <strong>Mean</strong> (average; <em>very sensitive to outliers</em>), <strong>Median</strong> (middle of sorted data; <em>robust to outliers</em>), <strong>Mode</strong> (most frequent).</li>
+              <li><strong>Dispersion:</strong> Range (<code>max - min</code>), Variance (&sigma;<sup>2</sup>), Standard Deviation (&sigma; = &radic;Var), Percentiles, Quartiles (Q<sub>1</sub> = 25%, Q<sub>2</sub> = 50%, Q<sub>3</sub> = 75%).</li>
+            </ul>
+          </div>
+
+          <div class="topic-block">
+            <h3>6.2 Outlier Detection (IQR Method) &amp; Correlation <span class="day-pill">Day 3</span> <span class="ai-pill">Fixed Day 3 Typo</span></h3>
+            <div class="diagram-box">
+              <svg width="560" height="100" viewBox="0 0 560 100" xmlns="http://www.w3.org/2000/svg">
+                <line x1="60" y1="50" x2="500" y2="50" stroke="#94a3b8" stroke-width="2"/>
+                <line x1="80" y1="30" x2="80" y2="70" stroke="#fb7185" stroke-width="2.5"/>
+                <rect x="170" y="25" width="220" height="50" rx="4" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2"/>
+                <line x1="270" y1="25" x2="270" y2="75" stroke="#34d399" stroke-width="3"/>
+                <line x1="480" y1="30" x2="480" y2="70" stroke="#fb7185" stroke-width="2.5"/>
+                <circle cx="30" cy="50" r="5" fill="#fb7185"/>
+                <circle cx="530" cy="50" r="5" fill="#fb7185"/>
+                <text x="80" y="88" fill="#fb7185" font-size="11" text-anchor="middle">Q1 - 1.5·IQR</text>
+                <text x="170" y="18" fill="#38bdf8" font-size="11" text-anchor="middle">Q1 (25%)</text>
+                <text x="270" y="18" fill="#34d399" font-size="11" text-anchor="middle">Q2 / Median</text>
+                <text x="390" y="18" fill="#38bdf8" font-size="11" text-anchor="middle">Q3 (75%)</text>
+                <text x="480" y="88" fill="#fb7185" font-size="11" text-anchor="middle">Q3 + 1.5·IQR</text>
+                <text x="30" y="34" fill="#fb7185" font-size="10" text-anchor="middle">Outlier</text>
+                <text x="530" y="34" fill="#fb7185" font-size="10" text-anchor="middle">Outlier</text>
+              </svg>
+            </div>
+            <div class="code-wrap">
+              <div class="code-head"><span>Python — IQR Outlier Removal &amp; Pearson Correlation</span><button class="copy-btn">Copy</button></div>
+              <pre><code>import numpy as np
+
+q1 = np.percentile(data, 25)
+q3 = np.percentile(data, 75)
+IQR = q3 - q1
+lower_bound = q1 - 1.5 * IQR
+upper_bound = q3 + 1.5 * IQR
+clean_data = [x for x in data if lower_bound &lt;= x &lt;= upper_bound]
+
+# Correlation (-1 to +1): +1 perfect pos, 0 none, -1 perfect neg
+corr_matrix = df.corr(numeric_only=True)</code></pre>
+            </div>
+          </div>
+
+          <div class="topic-block">
+            <h3>6.3 Normal Distribution, Skewness &amp; Kurtosis <span class="day-pill">Day 4</span></h3>
+            <div class="grid-2">
+              <div class="card">
+                <h4>Skewness (<code>scipy.stats.skew</code>)</h4>
+                <ul>
+                  <li>Measures tail asymmetry of a distribution:</li>
+                  <li><strong>Skew = 0:</strong> Symmetric (bell curve; Mean ≈ Median ≈ Mode).</li>
+                  <li><strong>Skew &gt; 0:</strong> Right-skewed (longer right tail; e.g. income).</li>
+                  <li><strong>Skew &lt; 0:</strong> Left-skewed (longer left tail; e.g. easy exam scores).</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h4>Kurtosis (<code>scipy.stats.kurtosis</code>)</h4>
+                <ul>
+                  <li>Measures peakedness &amp; tail heaviness:</li>
+                  <li><strong>High Kurtosis:</strong> Sharp tall peak + heavy tails / extreme values.</li>
+                  <li><strong>Low Kurtosis:</strong> Flatter peak, lighter tails.</li>
+                  <li>Visualize shape with <code>sns.histplot(data, kde=True)</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- MODULE 07: PROBABILITY -->
+      <section class="module" data-mod="prob" id="mod-prob">
+        <div class="module-header">
+          <span class="module-num">07</span>
+          <h2 class="module-title">Probability Theory &amp; Bayes' Theorem</h2>
+          <label class="revise-check" onclick="event.stopPropagation()">
+            <input type="checkbox" class="mod-checkbox" data-id="prob" /> Revised
+          </label>
+          <span class="toggle-chevron">▼</span>
+        </div>
+        <div class="module-body">
+
+          <div class="topic-block">
+            <h3>7.1 Core Terminology &amp; Types of Probability <span class="day-pill">Days 1–2 + Hands-on</span> <span class="ai-pill">Completed Q3 &amp; Bayes</span></h3>
+            <ul>
+              <li><strong>Experiment:</strong> Process with uncertain result (tossing coin). <strong>Outcome:</strong> Single possible result. <strong>Sample Space (S):</strong> Set of all outcomes (die: <code>{1, 2, 3, 4, 5, 6}</code>). <strong>Event:</strong> Subset of interest (Simple = 1 outcome; Compound = &gt;1 outcome).</li>
+              <li><strong>Marginal Probability P(A):</strong> Probability of a single event independently (e.g., 12 blue / 20 total = 0.6; 12 rainy / 30 days = 0.4).</li>
+              <li><strong>Joint Probability P(A &cap; B):</strong> Two events occurring together. If independent: <code>P(A) &times; P(B)</code> (e.g. <code>P(Head and 2) = (1/2) &times; (1/6) = 1/12 &approx; 0.0833</code>).</li>
+              <li><strong>Conditional Probability P(A | B):</strong> Probability of A given B already occurred (e.g., <code>P(die &gt; 4 | odd) = |{5}| / |{1, 3, 5}| = 1/3</code>).</li>
+            </ul>
+            <div class="callout formula">
+              <strong>Bayes' Theorem (Spam Detection Exercise):</strong><br/>
+              <code>P(Spam | 'offer') = [ P('offer' | Spam) &times; P(Spam) ] / [ P('offer' | Spam) &times; P(Spam) + P('offer' | Legit) &times; P(Legit) ]</code><br/>
+              Given <code>P(Spam) = 0.30</code>, <code>P(Legit) = 0.70</code>, <code>P('offer' | Spam) = 0.90</code>, <code>P('offer' | Legit) = 0.10</code>:<br/>
+              <code>P('offer') = 0.27 + 0.07 = 0.34</code> &rArr; <code>P(Spam | 'offer') = 0.27 / 0.34 &approx; <strong>79.41%</strong></code>
+            </div>
+            <div class="callout tip">
+              <strong>Consistency Comparison (Hands-on Q3):</strong> Lower standard deviation (&sigma;) = more consistent performance! Class A (&mu; = 72.0, &sigma; = 4.24) is much more consistent than Class B (&mu; = 73.0, &sigma; = 14.92).
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- MODULE 08: INFERENTIAL STATISTICS -->
+      <section class="module" data-mod="infer" id="mod-infer">
+        <div class="module-header">
+          <span class="module-num">08</span>
+          <h2 class="module-title">Inferential Statistics, CLT &amp; Hypothesis Testing</h2>
+          <label class="revise-check" onclick="event.stopPropagation()">
+            <input type="checkbox" class="mod-checkbox" data-id="infer" /> Revised
+          </label>
+          <span class="toggle-chevron">▼</span>
+        </div>
+        <div class="module-body">
+
+          <div class="topic-block">
+            <h3>8.1 Parameter vs Statistic &amp; Confidence Intervals <span class="day-pill">Day 1</span></h3>
+            <ul>
+              <li><strong>Parameter:</strong> Metric computed on the entire <em>Population</em> (e.g., true average Swiggy delivery time across 1B orders).</li>
+              <li><strong>Statistic:</strong> Metric computed on a <em>Sample</em> (e.g., 50,000 random orders) used to infer conclusions about the population.</li>
+              <li><strong>95% Confidence Interval (CI):</strong> Range constructed from sample data such that we are 95% confident the true population parameter lies inside it. Broader interval → higher confidence, lower precision.</li>
+            </ul>
+          </div>
+
+          <div class="topic-block">
+            <h3>8.2 CLT, Standard Error, t-Tests &amp; Chi-Square <span class="day-pill">Day 2</span> <span class="ai-pill">Completed Day 2</span></h3>
+            <div class="grid-2">
+              <div class="card">
+                <h4>Central Limit Theorem &amp; SE</h4>
+                <ul>
+                  <li>Even if a population is skewed, the distribution of <strong>sample means</strong> becomes approximately <strong>Normal</strong> as sample size <em>n</em> grows (<em>n</em> &ge; 30).</li>
+                  <li><strong>Standard Error:</strong> <code>SE = s / &radic;n</code> (shrinks as sample size increases).</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h4>Hypothesis Testing Decision Rule</h4>
+                <ul>
+                  <li><strong>H<sub>0</sub> (Null):</strong> No effect / no difference.</li>
+                  <li><strong>H<sub>1</sub> (Alternative):</strong> Significant effect / difference.</li>
+                  <li>If <strong>p-value &lt; &alpha;</strong> (typically 0.05) &rarr; <strong>Reject H<sub>0</sub></strong>.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="code-wrap">
+              <div class="code-head"><span>SciPy — Confidence Interval, t-Tests &amp; Chi-Square</span><button class="copy-btn">Copy</button></div>
+              <pre><code>import numpy as np
+import scipy.stats as stats
+
+# 1. 95% Confidence Interval (t-distribution)
+se = np.std(sample, ddof=1) / np.sqrt(len(sample))
+ci = stats.t.interval(confidence=0.95, df=len(sample)-1, loc=np.mean(sample), scale=se)
+
+# 2. One-sample t-test (sample mean vs known popmean)
+t_stat, p_val = stats.ttest_1samp(sample, popmean=30)
+
+# 3. Two-sample independent t-test (Group A vs Group B)
+t2, p2 = stats.ttest_ind(group_a, group_b)
+
+# 4. Chi-Square Test of Independence (categorical contingency table)
+chi2, p_chi, dof, expected = stats.chi2_contingency(observed_table)</code></pre>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- RAPID FIRE CHEATSHEET -->
+      <section class="module" data-mod="cheatsheet" id="mod-cheatsheet">
+        <div class="module-header">
+          <span class="module-num">⚡</span>
+          <h2 class="module-title">1-Minute Rapid-Fire Cheat Sheet &amp; Common Traps</h2>
+          <label class="revise-check" onclick="event.stopPropagation()">
+            <input type="checkbox" class="mod-checkbox" data-id="cheatsheet" /> Revised
+          </label>
+          <span class="toggle-chevron">▼</span>
+        </div>
+        <div class="module-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Area</th><th>Common Trap / Confusing Pair</th><th>Exact Rule to Remember</th></tr></thead>
+              <tbody>
+                <tr><td>Python</td><td><code>range(1, 5)</code> vs <code>list[1:5]</code></td><td>Both exclude the stop index!</td></tr>
+                <tr><td>Python</td><td><code>set.remove(x)</code> vs <code>set.discard(x)</code></td><td><code>remove</code> raises <code>KeyError</code> if missing; <code>discard</code> never errors.</td></tr>
+                <tr><td>Python OOP</td><td>Method Overloading in Python</td><td>Not natively supported — second definition overrides first. Use default args.</td></tr>
+                <tr><td>NumPy</td><td><code>ndim</code> vs <code>ndmin</code></td><td><code>arr.ndim</code> reads dimensions; <code>np.array(..., ndmin=2)</code> sets minimum dimensions.</td></tr>
+                <tr><td>NumPy</td><td><code>concatenate</code> vs <code>stack</code></td><td><code>concatenate</code> uses existing axis; <code>stack</code> creates a NEW axis.</td></tr>
+                <tr><td>NumPy</td><td><code>axis=0</code> vs <code>axis=1</code></td><td><code>axis=0</code> goes down rows (per column); <code>axis=1</code> goes across columns (per row).</td></tr>
+                <tr><td>Pandas</td><td><code>.loc['a':'c']</code> vs <code>.iloc[0:2]</code></td><td><code>.loc</code> is label-based &amp; <strong>inclusive</strong>; <code>.iloc</code> is index-based &amp; <strong>exclusive</strong>.</td></tr>
+                <tr><td>EDA</td><td>Mean vs Median imputation</td><td>Use <strong>Mean</strong> for normal/symmetric, <strong>Median</strong> when outliers/skew exist, <strong>Mode</strong> for text.</td></tr>
+                <tr><td>Matplotlib</td><td><code>plt.bar</code> vs <code>plt.barh</code></td><td>Vertical uses <code>width=</code>; horizontal <code>barh</code> uses <code>height=</code>.</td></tr>
+                <tr><td>Stats</td><td>Outlier bounds</td><td><code>Q1 - 1.5*IQR</code> and <code>Q3 + 1.5*IQR</code> where <code>IQR = Q3 - Q1</code>.</td></tr>
+                <tr><td>Inference</td><td><code>p-value &lt; 0.05</code></td><td><em>"If p is low, the null must go!"</em> &rarr; Reject H<sub>0</sub>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <div class="no-results" id="noResults">No matching notes found. Try another keyword (e.g. <code>IQR</code>, <code>Bayes</code>, <code>loc</code>, <code>super</code>, <code>subplot</code>).</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Theme toggle
+  const htmlEl = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  const savedTheme = localStorage.getItem('aiml_notes_theme') || 'dark';
+  htmlEl.setAttribute('data-theme', savedTheme);
+  themeBtn.textContent = savedTheme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+
+  themeBtn.addEventListener('click', () => {
+    const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    htmlEl.setAttribute('data-theme', next);
+    localStorage.setItem('aiml_notes_theme', next);
+    themeBtn.textContent = next === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+  });
+
+  // Mobile sidebar
+  const sidebar = document.getElementById('sidebar');
+  document.getElementById('menuBtn').addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+  });
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => sidebar.classList.remove('open'));
+  });
+
+  // Accordion collapse/expand
+  document.querySelectorAll('.module-header').forEach(header => {
+    header.addEventListener('click', () => {
+      header.closest('.module').classList.toggle('collapsed');
+    });
+  });
+  document.getElementById('expandAllBtn').addEventListener('click', () => {
+    document.querySelectorAll('.module').forEach(m => m.classList.remove('collapsed'));
+  });
+  document.getElementById('collapseAllBtn').addEventListener('click', () => {
+    document.querySelectorAll('.module').forEach(m => m.classList.add('collapsed'));
+  });
+
+  // Copy buttons
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const code = btn.closest('.code-wrap').querySelector('pre').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => (btn.textContent = orig), 1400);
+      });
+    });
+  });
+
+  // Revision progress checkboxes
+  const checkboxes = document.querySelectorAll('.mod-checkbox');
+  const progressText = document.getElementById('progressText');
+  const progressFill = document.getElementById('progressFill');
+  const savedProgress = JSON.parse(localStorage.getItem('aiml_notes_progress') || '{}');
+
+  function updateProgress() {
+    let checked = 0;
+    const state = {};
+    checkboxes.forEach(cb => {
+      if (cb.checked) checked++;
+      state[cb.dataset.id] = cb.checked;
+    });
+    localStorage.setItem('aiml_notes_progress', JSON.stringify(state));
+    progressText.textContent = `${checked} / ${checkboxes.length}`;
+    progressFill.style.width = `${(checked / checkboxes.length) * 100}%`;
+  }
+
+  checkboxes.forEach(cb => {
+    if (savedProgress[cb.dataset.id]) cb.checked = true;
+    cb.addEventListener('change', updateProgress);
+  });
+  updateProgress();
+
+  // Live search filter
+  const searchInput = document.getElementById('searchInput');
+  const modules = document.querySelectorAll('.module');
+  const noResults = document.getElementById('noResults');
+
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    modules.forEach(mod => {
+      const blocks = mod.querySelectorAll('.topic-block');
+      if (!q) {
+        mod.classList.remove('hidden-by-search');
+        blocks.forEach(b => b.classList.remove('hidden-by-search'));
+        visibleCount++;
+        return;
+      }
+
+      if (blocks.length === 0) {
+        const match = mod.innerText.toLowerCase().includes(q);
+        mod.classList.toggle('hidden-by-search', !match);
+        if (match) { mod.classList.remove('collapsed'); visibleCount++; }
+        return;
+      }
+
+      let modHasMatch = false;
+      blocks.forEach(b => {
+        const match = b.innerText.toLowerCase().includes(q);
+        b.classList.toggle('hidden-by-search', !match);
+        if (match) modHasMatch = true;
+      });
+      mod.classList.toggle('hidden-by-search', !modHasMatch);
+      if (modHasMatch) {
+        mod.classList.remove('collapsed');
+        visibleCount++;
+      }
+    });
+
+    noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+  });
+</script>
+</body>
+</html>

@@ -77,4 +77,16 @@ total digits -------- 3
 '''
 
 arm_no = int(input("Enter a number for checking Armstrong no. = "))
-arm_no_count = count(arm_no)
+arm_no_count = len(str(arm_no))
+temp = arm_no
+arm_sum = 0
+
+while temp > 0:
+    digit = temp % 10
+    arm_sum += digit ** arm_no_count
+    temp //= 10
+
+if arm_sum == arm_no:
+    print(arm_no, "is an Armstrong number")
+else:
+    print(arm_no, "is not an Armstrong number")

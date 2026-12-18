@@ -18,7 +18,7 @@ class Student:
         self.data = input("enter a word: ")
         return self.data
     def message(self):
-        print("You have entered: ", self.data())
+        print("You have entered: ", self.data)
 
 st1 = Student()
 st1.fun1()
@@ -197,6 +197,23 @@ r1.area()
 
 '''
 # Answer
+class Teacher:
+    def teach(self):
+        print("Teaching core AI & ML concepts.")
+
+class Mentor:
+    def guide_career(self):
+        print("Mentoring on projects and career.")
+
+class Guide(Teacher, Mentor):
+    def show(self):
+        self.teach()
+        self.guide_career()
+        print("Guide combines both teaching and mentoring.")
+
+g = Guide()
+g.show()
+
 '''
 
 # Create a abstract class Ride with a abstract method calculate fare()
@@ -207,6 +224,29 @@ r1.area()
 
 '''
 # Answer
+class Ride(ABC):
+    @abstractmethod
+    def calculate_fare(self, distance):
+        pass
+
+class Bus(Ride):
+    def calculate_fare(self, distance):
+        fare = distance * 5
+        print(f"Bus fare for {distance} km is Rs. {fare}")
+        return fare
+
+class Car(Ride):
+    def calculate_fare(self, distance):
+        fare = distance * 20
+        print(f"Car fare for {distance} km is Rs. {fare}")
+        return fare
+
+bus_ride = Bus()
+bus_ride.calculate_fare(12)
+
+car_ride = Car()
+car_ride.calculate_fare(12)
+
 '''
 
 # Design a Student class with private attribute marks
@@ -216,6 +256,29 @@ r1.area()
 
 '''
 # Answer
+class StudentGrade:
+    def __init__(self, name, marks):
+        self.name = name
+        self.__marks = marks  # private list of marks
+
+    def cal_grade(self):
+        avg = sum(self.__marks) / len(self.__marks)
+        if avg >= 90:
+            grade = 'A'
+        elif avg >= 75:
+            grade = 'B'
+        elif avg >= 60:
+            grade = 'C'
+        elif avg >= 40:
+            grade = 'D'
+        else:
+            grade = 'F'
+        print(f"{self.name} -> Average: {avg:.2f}, Grade: {grade}")
+        return grade
+
+sg = StudentGrade("Amit", [85, 92, 78, 88])
+sg.cal_grade()
+
 '''
 
 # Show hierarchial inheritance with Vehicle class as parent -> will have a method start()
@@ -223,6 +286,34 @@ r1.area()
 
 '''
 # Answer
+class VehicleBase:
+    def start(self):
+        print("Vehicle engine started.")
+
+class CarChild(VehicleBase):
+    def drive(self):
+        print("Car is driving on 4 wheels.")
+
+class BikeChild(VehicleBase):
+    def ride(self):
+        print("Bike is riding on 2 wheels.")
+
+class BusChild(VehicleBase):
+    def carry_passengers(self):
+        print("Bus is carrying passengers.")
+
+c_obj = CarChild()
+c_obj.start()
+c_obj.drive()
+
+b_obj = BikeChild()
+b_obj.start()
+b_obj.ride()
+
+bus_obj = BusChild()
+bus_obj.start()
+bus_obj.carry_passengers()
+
 '''
 
 # Create a class Bank and 2 methods withdraw and deposite, check_balance
@@ -230,3 +321,30 @@ r1.area()
 
 '''
 # Answer
+class Bank:
+    def __init__(self):
+        initial_balance = float(input("Enter initial bank balance: "))
+        self.__balance = initial_balance
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance += amount
+            print(f"Deposited Rs. {amount}")
+        else:
+            print("Invalid deposit amount.")
+
+    def withdraw(self, amount):
+        if 0 < amount <= self.__balance:
+            self.__balance -= amount
+            print(f"Withdrawn Rs. {amount}")
+        else:
+            print("Insufficient balance or invalid amount.")
+
+    def check_balance(self):
+        print(f"Current Balance: Rs. {self.__balance}")
+        return self.__balance
+
+bank_acc = Bank()
+bank_acc.deposit(1500)
+bank_acc.withdraw(500)
+bank_acc.check_balance()

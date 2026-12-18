@@ -33,6 +33,22 @@ print("number is:", num)
 
 # Programming Tasks (in green text):
 # print the numbers from 1 to 15 and once you get 10 dont print anything
+for i in range(1, 16):
+    if i == 10:
+        break
+    print(i)
+
 # print the number from 3 to 10 and once you get 7 skip that number
+for i in range(3, 11):
+    if i == 7:
+        continue
+    print(i)
+
 # take your input one string and write a program that will repeatly ask user to enter correct string until the user is oing
+secret_word = "python"
+user_word = input("Enter the correct string: ")
+while user_word != secret_word:
+    print("Incorrect! Try again.")
+    user_word = input("Enter the correct string: ")
+print("Correct string entered:", user_word)
 

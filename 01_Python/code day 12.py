@@ -35,6 +35,8 @@ for i in l1:
 # Print only even numbers from 1 to 10 using continue.
 for i in range(1, 11):
     if (i%2!= 0):
+        continue
+    print(i)
 
 
 
@@ -73,5 +75,16 @@ greet('salman khan')
 
 # create a function whose task is to add 2 numbers - 
 # first without parameters 
+def add_without_params():
+    a = 10
+    b = 20
+    print("Sum (without parameters):", a + b)
+
+add_without_params()
+
 # with parameters
+def add_with_params(a, b):
+    print("Sum (with parameters):", a + b)
+
+add_with_params(15, 25)
 
